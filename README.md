@@ -103,7 +103,7 @@ No request body needed. Returns the updated reservation with `status: cancelled`
 
 ## Design Decision
 
-**Seat deduction inside the serializer's `create()` method:** When a reservation is created, the seat count is deducted from the event inside the same `create()` method in `ReservationSerializer`. This keeps both database writes — deducting seats and creating the reservation — in one place, making the logic easy to follow and maintain. The brief notes that a production system would use `transaction.atomic()` to handle concurrent users safely, which is the natural next step after this assignment.
+**Seat deduction inside the serializer's `create()` method:** When a reservation is created, the seat count is deducted from the event inside the same `create()` method in `ReservationSerializer`. This keeps both database writes i.e. deducting seats and creating the reservation, in one place, making the logic easy to follow and maintain. The brief notes that a production system would use `transaction.atomic()` to handle concurrent users safely, which is the natural next step after this assignment.
 
 ---
 
